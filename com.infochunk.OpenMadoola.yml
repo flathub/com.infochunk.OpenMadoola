@@ -1,11 +1,12 @@
 id: com.infochunk.OpenMadoola
 runtime: org.freedesktop.Platform
-runtime-version: '25.08'
+runtime-version: '26.08'
 sdk: org.freedesktop.Sdk
 command: openmadoola_launcher.sh
 finish-args:
-  # this should be changed to --device=dri and --device=input when support for --device=input is more common
-  - --device=all
+  - --device=dri
+  - --device=input
+  - --device-if=all:!has-input-device
   - --share=ipc
   - --socket=pulseaudio
   - --socket=fallback-x11
